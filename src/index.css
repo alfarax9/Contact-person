@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 356 87% 21%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 356 87% 21%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 356 87% 21%;
+
+    --primary: 356 87% 21%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 356 87% 21%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 356 30% 45%;
+
+    --accent: 356 87% 21%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 356 87% 21%;
+
+    --radius: 0.75rem;
+    
+    /* Custom Sirana Design Tokens */
+    --sirana-red: 356 87% 21%;
+    --sirana-red-light: 356 87% 95%;
+    --sirana-red-dark: 356 87% 15%;
+    --pure-white: 0 0% 100%;
+    --text-gray: 356 15% 35%;
+    --text-light: 356 10% 55%;
+    
+    /* Gradients */
+    --gradient-red: linear-gradient(135deg, hsl(var(--sirana-red)), hsl(var(--sirana-red-dark)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--pure-white)), hsl(var(--sirana-red-light)));
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--sirana-red) / 0.15);
+    --shadow-card: 0 4px 20px -4px hsl(var(--sirana-red) / 0.1);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 356 87% 21%;
+    --foreground: 0 0% 100%;
+
+    --card: 356 87% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 356 87% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 356 87% 21%;
+
+    --secondary: 356 87% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 356 87% 25%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 0% 100%;
+    --accent-foreground: 356 87% 21%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 356 87% 25%;
+    --input: 356 87% 25%;
+    --ring: 0 0% 100%;
+    
+    --sirana-red: 0 0% 100%;
+    --sirana-red-light: 356 87% 25%;
+    --sirana-red-dark: 0 0% 90%;
+    --pure-white: 356 87% 21%;
+    --text-gray: 0 0% 80%;
+    --text-light: 0 0% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .contact-gradient {
+    background: var(--gradient-subtle);
+  }
+  
+  .text-sirana-red {
+    color: hsl(var(--sirana-red));
+  }
+  
+  .bg-sirana-red {
+    background-color: hsl(var(--sirana-red));
+  }
+  
+  .border-sirana-red {
+    border-color: hsl(var(--sirana-red));
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elegant);
+  }
+}
